@@ -1,5 +1,7 @@
 import sqlite3
-connection = sqlite3.connect(r"C:\Users\USER\OneDrive\Documents\GitHub\Transport & Logistics Management System\database.db")
+from pathlib import Path
+DB_PATH = Path(__file__).resolve().parent / "database.db"
+connection = sqlite3.connect(DB_PATH)
 connection.execute("PRAGMA foreign_keys = ON")
 c = connection.cursor()
 
