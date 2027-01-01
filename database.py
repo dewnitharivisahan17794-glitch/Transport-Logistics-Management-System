@@ -46,7 +46,7 @@ connection.close()
 
 
 def V_newrow(vehical_ID, Rg_Num, Type, capacity_kg):
-    connection = sqlite3.connect(r"C:\Users\USER\OneDrive\Documents\GitHub\Transport & Logistics Management System\database.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     c = connection.cursor()
     c.execute("INSERT INTO vehicals (vehical_ID, Rg_Num, Type, Capacity_kg) VALUES (?,?,?,?)",
@@ -58,7 +58,7 @@ def V_newrow(vehical_ID, Rg_Num, Type, capacity_kg):
     connection.close()
 
 def D_newrow(Driver_ID, Name, contact_Num, Licence_Num, Assign_vehical):
-    connection = sqlite3.connect(r"C:\Users\USER\OneDrive\Documents\GitHub\Transport & Logistics Management System\database.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     c = connection.cursor()
     c.execute("INSERT INTO drivers (driver_ID, driver_Name, contact_Num, licence_Num, Assigned_Vehical) VALUES (?,?,?,?,?)",
@@ -71,7 +71,7 @@ def D_newrow(Driver_ID, Name, contact_Num, Licence_Num, Assign_vehical):
     connection.close()
 
 def S_newrow(Shipment_ID, customer_Name, pickup, drop_off, weight, Assign_vehical, Assign_Driver, Date):
-    connection = sqlite3.connect(r"C:\Users\USER\OneDrive\Documents\GitHub\Transport & Logistics Management System\database.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     c = connection.cursor()
     c.execute("INSERT INTO shipment (shipment_ID, customer_Name, pickup, drop_off, weight_kg, Date, Assigned_Vehical, Assigned_Driver) VALUES (?,?,?,?,?,?,?,?)",
@@ -87,7 +87,7 @@ def S_newrow(Shipment_ID, customer_Name, pickup, drop_off, weight, Assign_vehica
     connection.close()
 
 def V_Update(vehical_ID, Rg_Num, Type, capacity_kg, Availability):
-    connection = sqlite3.connect(r"C:\Users\USER\OneDrive\Documents\GitHub\Transport & Logistics Management System\database.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     c = connection.cursor()
     c.execute("""Update vehicals
@@ -101,7 +101,7 @@ def V_Update(vehical_ID, Rg_Num, Type, capacity_kg, Availability):
     connection.close()
 
 def D_Update(Driver_ID, Name, contact_Num, Licence_Num, Assign_vehical, Availability):
-    connection = sqlite3.connect(r"C:\Users\USER\OneDrive\Documents\GitHub\Transport & Logistics Management System\database.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     c = connection.cursor()
     c.execute("""Update drivers
@@ -116,7 +116,7 @@ def D_Update(Driver_ID, Name, contact_Num, Licence_Num, Assign_vehical, Availabi
     connection.close()
 
 def S_Update(Shipment_ID, customer_Name, pickup, drop_off, weight, Assign_vehical, Assign_Driver, Date, Status):
-    connection = sqlite3.connect(r"C:\Users\USER\OneDrive\Documents\GitHub\Transport & Logistics Management System\database.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     c = connection.cursor()
     c.execute("""Update shipment
@@ -134,7 +134,7 @@ def S_Update(Shipment_ID, customer_Name, pickup, drop_off, weight, Assign_vehica
     connection.close()
 
 def V_Delete(vehical_ID):
-    connection = sqlite3.connect(r"C:\Users\USER\OneDrive\Documents\GitHub\Transport & Logistics Management System\database.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     c = connection.cursor()
     c.execute("DELETE FROM vehicals WHERE vehical_ID = ? ", (vehical_ID,))
@@ -142,7 +142,7 @@ def V_Delete(vehical_ID):
     connection.close()
 
 def D_Delete(Driver_ID):
-    connection = sqlite3.connect(r"C:\Users\USER\OneDrive\Documents\GitHub\Transport & Logistics Management System\database.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     c = connection.cursor()
     c.execute("DELETE FROM drivers WHERE driver_ID = ? ", (Driver_ID,))
@@ -150,9 +150,17 @@ def D_Delete(Driver_ID):
     connection.close()
 
 def S_Delete(Shipment_ID):
-    connection = sqlite3.connect(r"C:\Users\USER\OneDrive\Documents\GitHub\Transport & Logistics Management System\database.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.execute("PRAGMA foreign_keys = ON")
     c = connection.cursor()
     c.execute("DELETE FROM shipment WHERE shipment_ID = ? ", (Shipment_ID,))
     connection.commit()
     connection.close()
+
+
+connection = sqlite3.connect(DB_PATH)
+c = connection.cursor()
+c.execute("SELECT * FROM vehicals")
+item = c.fetchall()
+for i in item:
+    print(i)
